@@ -4,7 +4,7 @@ import { requireAdmin } from '@/lib/admin-auth';
 import { sendAdminNotification } from '@/lib/telegram';
 import { sendCapiEvents } from '@/lib/facebook-capi';
 import { waitUntil } from '@vercel/functions';
-import { CADRE_SLUG, CADRE_FACADE_PLEXI, CADRE_VERRE_FACADE_TITLE, CADRE_PLEXI_FACADE_TITLE, cadreFacade, cadrePriceForQty } from '@/lib/pricing';
+import { CADRE_SLUG, CADRE_PLEXI_LABEL, cadrePriceForQty } from '@/lib/pricing';
 
 // Réservé à l'admin : sans cette authentification, n'importe qui pouvait lire
 // toutes les commandes (noms, téléphones, adresses, token de confirmation).
@@ -61,15 +61,13 @@ export async function POST(req) {
     : wilaya.price;
   let itemName = data.variantName || product.name;
   let itemPrice = data.variantPrice || product.price;
-  // Offre cadre enfant A4 : dès 2 articles (toutes couleurs) → 1900 DA/article en verre, 2250 DA en plexi.
+  // Offre cadre enfant A4 : une seule façade (plexi) → 2600 DA pièce, 2250 DA/article dès 2.
   // Le prix est recalculé côté serveur : le front ne peut pas imposer son montant.
   if (product.slug === CADRE_SLUG) {
-    const facade = cadreFacade(data.facade);
-    itemPrice = cadrePriceForQty(data.qty, facade);
-    // On normalise le libellé de façade (y compris les anciens pages caches)
-    // pour que l'atelier voie toujours « إطار بواجهة زجاجية / بليكسي ».
-    itemName = itemName.replace(/\s*-\s*(إطار بواجهة\s*)?(زجاج|بلكسي|بليكسي)[^\n]*$/, '').trim();
-    itemName = `${itemName} - ${facade === CADRE_FACADE_PLEXI ? CADRE_PLEXI_FACADE_TITLE : CADRE_VERRE_FACADE_TITLE}`;
+    itemPrice = cadrePriceForQty(data.qty);
+    // Anciens caches : on normalise le nom vers la seule façade vendue (plexi).
+    itemName = itemName.replace(/\s*-\s*بلكسي[^\n]*$/, '').trim();
+    if (!/بلكسي/.test(itemName)) itemName = `${itemName} - ${CADRE_PLEXI_LABEL}`;
   }
   const orderTotal = itemPrice * data.qty + deliveryPrice;
 
