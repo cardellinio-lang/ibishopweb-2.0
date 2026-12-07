@@ -776,7 +776,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                     </div>
                     <div style={{ fontSize: 12, color: '#6e6e73', lineHeight: 1.6, marginTop: 6 }}>الأكثر أماناً لرسومات الأطفال. مقاومة للصدمات وبدون شظايا حادة — مثالية إذا كان الطفل يفتح الإطار كثيراً.</div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: '#17131A', marginTop: 6 }}>
-                      1 قطعة بـ{CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج · 2+ بـ{CADRE_OFFER_PRICE.toLocaleString('fr-FR')} د.ج/قطعة
+                      1 قطعة بـ{CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 900, color: '#17131A', marginTop: 4 }}>
                       2 مقابل {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج
