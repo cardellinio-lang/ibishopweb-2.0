@@ -637,7 +637,7 @@ export default function ProductClient({ product, wilayas, communes}) {
               )}
               {isCadre && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap', background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '8px 12px', marginTop: 10, fontSize: 13, fontWeight: 800, color: '#be123c', lineHeight: 1.5 }}>
-                  🎁 {CADRE_PLEXI_LABEL}: 2 مقابل {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج — ينتهي خلال
+                  🎁 {CADRE_PLEXI_LABEL}: 2 اطارات بـ {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج — ينتهي خلال
                   <span dir="ltr" style={{ fontVariantNumeric: 'tabular-nums', fontFamily: 'monospace' }}>{offerCountdown(timeLeft)}</span>
                 </div>
               )}
@@ -779,7 +779,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                       1 قطعة بـ{CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 900, color: '#17131A', marginTop: 4 }}>
-                      2 مقابل {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج
+                      2 اطارات بـ {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج
                     </div>
                   </div>
                 </div>
