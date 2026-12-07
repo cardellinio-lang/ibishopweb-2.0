@@ -637,7 +637,7 @@ export default function ProductClient({ product, wilayas, communes}) {
               )}
               {isCadre && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap', background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '8px 12px', marginTop: 10, fontSize: 13, fontWeight: 800, color: '#be123c', lineHeight: 1.5 }}>
-                  🎁 1 اطار بـ {CADRE_BASE_PRICE.toLocaleString('fr-FR')} / 2 اطارات بـ {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} — اشتري 2 و اربح {CADRE_SAVE_TOTAL.toLocaleString('fr-FR')} دج — ينتهي خلال
+                  🎁 1 اطار بـ {CADRE_BASE_PRICE} / 2 اطارات بـ {CADRE_OFFER_TOTAL} — اشتري 2 و اربح {CADRE_SAVE_TOTAL} دج — ينتهي خلال
                   <span dir="ltr" style={{ fontVariantNumeric: 'tabular-nums', fontFamily: 'monospace' }}>{offerCountdown(timeLeft)}</span>
                 </div>
               )}
@@ -776,13 +776,13 @@ export default function ProductClient({ product, wilayas, communes}) {
                     </div>
                     <div style={{ fontSize: 12, color: '#6e6e73', lineHeight: 1.6, marginTop: 6 }}>الأكثر أماناً لرسومات الأطفال. مقاومة للصدمات وبدون شظايا حادة — مثالية إذا كان الطفل يفتح الإطار كثيراً.</div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: '#17131A', marginTop: 6 }}>
-                      1 اطار بـ {CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج
+                      1 اطار بـ {CADRE_BASE_PRICE} د.ج
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 900, color: '#17131A', marginTop: 4 }}>
-                      2 اطارات بـ {CADRE_OFFER_TOTAL.toLocaleString('fr-FR')} د.ج
+                      2 اطارات بـ {CADRE_OFFER_TOTAL} د.ج
                     </div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: '#15803d', marginTop: 4 }}>
-                      اشتري 2 و اربح {CADRE_SAVE_TOTAL.toLocaleString('fr-FR')} دج
+                      اشتري 2 و اربح {CADRE_SAVE_TOTAL} دج
                     </div>
                   </div>
                 </div>
@@ -1073,7 +1073,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                 <div style={{ background: '#fefce8', borderRadius: 12, padding: '12px 16px', marginBottom: 16, textAlign: 'center' }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: '#92400e' }}>
                     {product.slug === 'cadre-dessin-enfant-a4'
-                      ? `➕ أضف ${product.tierQty - realQty} فقط وخُذ 2 اطارات بـ ${plexiOfferTotal.toLocaleString('fr-FR')} د.ج — و اربح ${plexiSaveTotal.toLocaleString('fr-FR')} دج!`
+                      ? `➕ أضف ${product.tierQty - realQty} فقط وخُذ 2 اطارات بـ ${plexiOfferTotal} د.ج — و اربح ${plexiSaveTotal} دج!`
                       : (product.tierMessage || `➕ أضف {remaining} فقط ووفر ${savings.toLocaleString('fr-FR')} د.ج لكل قطعة!`).replace(/\{remaining\}/g, product.tierQty - realQty)}
                   </span>
                 </div>
