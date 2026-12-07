@@ -61,7 +61,7 @@ export async function POST(req) {
     : wilaya.price;
   let itemName = data.variantName || product.name;
   let itemPrice = data.variantPrice || product.price;
-  // Offre cadre enfant A4 : une seule façade (plexi) → 2500 DA pièce, 2 pour 4500 DA.
+  // Offre cadre enfant A4 : une seule façade (plexi) → 2500 DA pièce, 2 pour 4400 DA.
   // Le prix est recalculé côté serveur : le front ne peut pas imposer son montant.
   if (product.slug === CADRE_SLUG) {
     itemPrice = cadrePriceForQty(data.qty);

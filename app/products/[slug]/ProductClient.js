@@ -465,7 +465,7 @@ export default function ProductClient({ product, wilayas, communes}) {
     const waTotal = waPrice * realQty + waDelivery;
     // En RTL, le séparateur de milliers de toLocaleString peut faire lire
     // « 2 600 » comme « 6002 » dans WhatsApp. On écrit donc les montants du
-    // message sans espace : 2600, 4500, etc.
+    // message sans espace : 2500, 4400, etc.
     const waNum = (n) => String(Math.round(Number(n) || 0));
     const waPriceLabel = isCadre && realQty >= CADRE_OFFER_QTY
       ? `${realQty} قطع بـ${waNum(waPrice * realQty)} د.ج`
