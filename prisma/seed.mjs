@@ -612,55 +612,55 @@ const COMMUNES = [
 const PRODUCTS = [
   {
     name: 'Smartphone Galaxy S24', price: 249900, oldPrice: 289900,
-    color: "#000000", sku: 'DBJ-TEL-S24',
+    color: "#000000", sku: 'SAM-S24-256',
     images: ['https://placehold.co/400x400/cb11ab/white?text=S24', 'https://placehold.co/400x400/481173/white?text=S24+2', 'https://placehold.co/400x400/222/white?text=S24+3', 'https://placehold.co/400x400/cb11ab/white?text=S24+4', 'https://placehold.co/400x400/333/white?text=S24+5'],
     description: 'Smartphone Samsung 256Go, écran 6.8", appareil 200MP - Livraison rapide'
   },
   {
     name: 'iPhone 16 Pro Max', price: 289900, oldPrice: 329900,
-    color: "#1a365d", sku: 'DBJ-TEL-IP16',
+    color: "#1a365d", sku: 'APP-IP16PM-256',
     images: ['https://placehold.co/400x400/481173/white?text=iPhone16', 'https://placehold.co/400x400/cb11ab/white?text=iPhone+2', 'https://placehold.co/400x400/222/white?text=iPhone+3', 'https://placehold.co/400x400/481173/white?text=iPhone+4', 'https://placehold.co/400x400/333/white?text=iPhone+5'],
     description: 'Apple iPhone 16 Pro Max 256Go, titane, caméra 48MP'
   },
   {
     name: 'AirPods Pro 2', price: 49900, oldPrice: 59900,
-    color: "#7c3aed", sku: 'DBJ-AUD-AIRP2',
+    color: "#7c3aed", sku: 'APP-AIRP2-USB',
     images: ['https://placehold.co/400x400/cb11ab/white?text=AirPods', 'https://placehold.co/400x400/481173/white?text=AirPods+2', 'https://placehold.co/400x400/222/white?text=AirPods+3', 'https://placehold.co/400x400/cb11ab/white?text=AirPods+4', 'https://placehold.co/400x400/333/white?text=AirPods+5'],
     description: 'AirPods Pro 2 USB-C, réduction de bruit active'
   },
   {
     name: 'Chaussures Nike Air Max', price: 49900, oldPrice: 59900,
-    color: "#dc2626", sku: 'DBJ-MOD-AMAX',
+    color: "#dc2626", sku: 'NIK-AIRMX-270',
     images: ['https://placehold.co/400x400/481173/white?text=Nike', 'https://placehold.co/400x400/cb11ab/white?text=Nike+2', 'https://placehold.co/400x400/222/white?text=Nike+3', 'https://placehold.co/400x400/333/white?text=Nike+4', 'https://placehold.co/400x400/481173/white?text=Nike+5'],
     description: 'Nike Air Max 270, confort et style'
   },
   {
     name: 'Parfum Chanel N°5', price: 54900, oldPrice: 64900,
-    color: "#059669", sku: 'DBJ-BTY-CHN5',
+    color: "#059669", sku: 'CHAN-N5-50ML',
     images: ['https://placehold.co/400x400/cb11ab/white?text=Chanel5', 'https://placehold.co/400x400/481173/white?text=Chanel+2', 'https://placehold.co/400x400/222/white?text=Chanel+3', 'https://placehold.co/400x400/333/white?text=Chanel+4', 'https://placehold.co/400x400/cb11ab/white?text=Chanel+5'],
     description: 'Parfum Chanel N°5, 50ml, élégance française'
   },
   {
     name: 'Casque Sony WH-1000XM5', price: 99900, oldPrice: 119900,
-    color: "#2563eb", sku: 'DBJ-AUD-SONY',
+    color: "#2563eb", sku: 'SON-WHXM5-BLK',
     images: ['https://placehold.co/400x400/481173/white?text=SonyXM5', 'https://placehold.co/400x400/cb11ab/white?text=Sony+2', 'https://placehold.co/400x400/222/white?text=Sony+3', 'https://placehold.co/400x400/cb11ab/white?text=Sony+4', 'https://placehold.co/400x400/333/white?text=Sony+5'],
     description: 'Casque sans fil Sony, réduction de bruit adaptative'
   },
   {
     name: 'Sac à main Dior', price: 149900, oldPrice: null,
-    color: "#d97706", sku: 'DBJ-MOD-DIOR',
+    color: "#d97706", sku: 'DIOR-BAG-LTR',
     images: ['https://placehold.co/400x400/cb11ab/white?text=Dior', 'https://placehold.co/400x400/481173/white?text=Dior+2', 'https://placehold.co/400x400/222/white?text=Dior+3', 'https://placehold.co/400x400/333/white?text=Dior+4', 'https://placehold.co/400x400/cb11ab/white?text=Dior+5'],
     description: 'Sac à main Dior femme, cuir de qualité'
   },
   {
     name: 'Montre connectée Galaxy Watch', price: 89900, oldPrice: 109900,
-    color: "#be185d", sku: 'DBJ-TEL-GW6',
+    color: "#be185d", sku: 'SAM-GW6C-44',
     images: ['https://placehold.co/400x400/481173/white?text=Watch6', 'https://placehold.co/400x400/cb11ab/white?text=Watch+2', 'https://placehold.co/400x400/222/white?text=Watch+3', 'https://placehold.co/400x400/333/white?text=Watch+4', 'https://placehold.co/400x400/481173/white?text=Watch+5'],
     description: 'Samsung Galaxy Watch 6 Classic, santé et fitness'
   },
   {
     name: 'T-shirt Nike Sportswear', price: 5900, oldPrice: 7900,
-    color: "#000000", sku: 'DBJ-MOD-TSNK',
+    color: "#000000", sku: 'NIK-TS-BLK',
     images: ['https://placehold.co/400x400/cb11ab/white?text=TSHIRT', 'https://placehold.co/400x400/481173/white?text=TSHIRT+2', 'https://placehold.co/400x400/222/white?text=TSHIRT+3', 'https://placehold.co/400x400/cb11ab/white?text=TSHIRT+4', 'https://placehold.co/400x400/333/white?text=TSHIRT+5'],
     description: 'T-shirt Nike Dri-FIT, confort et style sportif',
     tierEnabled: true, tierQty: 3, tierPrice: 4900,
@@ -669,7 +669,7 @@ const PRODUCTS = [
   },
   {
     name: 'Enceinte JBL Flip 6', price: 29900, oldPrice: null,
-    color: "#4f46e5", sku: 'DBJ-AUD-JBL6',
+    color: "#4f46e5", sku: 'JBL-FLP6-BLU',
     images: ['https://placehold.co/400x400/481173/white?text=JBL', 'https://placehold.co/400x400/cb11ab/white?text=JBL+2', 'https://placehold.co/400x400/222/white?text=JBL+3', 'https://placehold.co/400x400/333/white?text=JBL+4', 'https://placehold.co/400x400/481173/white?text=JBL+5'],
     description: 'Enceinte Bluetooth portable JBL Flip 6, son puissant'
   },
@@ -721,51 +721,6 @@ const PRODUCTS = [
   ];
 
 async function main() {
-  // Migration SKU : convention DBJ-<TYPE>-<CODE> (ex. cadre 20x20 => DBJ-CAD-2020).
-  // Pas de références type NAC/SAM/etc. Appliqué une seule fois pour ne pas
-  // écraser un SKU modifié manuellement dans l'admin.
-  try {
-    const skuFlag = 'seed.sku.dbj.v1';
-    const done = await prisma.setting.findUnique({ where: { key: skuFlag } });
-    if (!done) {
-      const SKU_BY_SLUG = {
-        'cadre-dessin-enfant-a4': 'DBJ-CAD-A4',
-        'cadre-dessin-enfant-20x20': 'DBJ-CAD-2020',
-        'cadre-20x20': 'DBJ-CAD-2020',
-        'etar-sanaouati': 'DBJ-CAD-A5',
-        'word-box': 'DBJ-JEU-WBOX',
-        'wordrope': 'DBJ-JEU-WROP',
-        'cahier-magique': 'DBJ-EDU-CMAG',
-        'sijada-salat': 'DBJ-EDU-SJDA',
-        'tbl-disjon': 'DBJ-EDU-TBL',
-        'silsilat-hadaf': 'DBJ-LIV-HADF',
-        'baqat-obaqera-badr': 'DBJ-LIV-OBDR',
-        'chaussure-cuir-marron': 'DBJ-MOD-CHSR',
-        'ghilaf-lagna-tathbeet': 'DBJ-MSN-GLNA',
-        'scenarios-anglais': 'DBJ-EDU-SCEN',
-        'sabourat-el-horouf': 'DBJ-EDU-SABH',
-        'l3ba-taalom-loughat': 'DBJ-JEU-LTLG',
-        'jeu-portable-400-jeux': 'DBJ-JEU-G400',
-      };
-      for (const [slug, sku] of Object.entries(SKU_BY_SLUG)) {
-        await prisma.product.updateMany({ where: { slug }, data: { sku } });
-      }
-      // Filet de sécurité : tout produit dont le SKU n'est pas déjà au format DBJ-
-      // (ou vide) reçoit un SKU DBJ-PRD-<ID> déterministe.
-      const all = await prisma.product.findMany({ select: { id: true, slug: true, sku: true } });
-      for (const p of all) {
-        const sku = String(p.sku || '').trim();
-        if (sku.startsWith('DBJ-')) continue;
-        const fallback = `DBJ-PRD-${String(p.id).padStart(4, '0')}`;
-        await prisma.product.update({ where: { id: p.id }, data: { sku: fallback } });
-      }
-      await prisma.setting.create({ data: { key: skuFlag, value: new Date().toISOString() } });
-      console.log('✅ SKUs DBJ migrés');
-    }
-  } catch (e) {
-    console.log(`[sku] migration ignorée: ${String(e?.message || e).slice(0, 120)}`);
-  }
-
   // La fiche cadre est désormais vendue uniquement en plexi. Sa description
   // de repli vit dans lib/product-copy.js ; une description modifiée dans
   // l'admin est prioritaire et n'est jamais écrasée par ce seed.
