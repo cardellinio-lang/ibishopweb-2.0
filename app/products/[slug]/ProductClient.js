@@ -797,11 +797,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                       const v = variants?.find(x => x.label === lbl);
                       const color = v?.color || '#000';
                       const isSel = fq > 0;
-                      const cornerImg = lbl === 'أسود'
-                        ? '/products/cadre-corner-noir.webp'
-                        : lbl === 'بني'
-                          ? '/products/cadre-corner-bois.webp'
-                          : '/products/cadre-corner-blanc.webp';
+                      const borderColor = lbl === 'أبيض' ? '#c7c7cc' : color;
                       return (
                         <button
                           key={lbl}
@@ -809,12 +805,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                           onClick={() => setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 }))}
                           style={{ flex: 1, minWidth: 0, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 8px', border: isSel ? `2px solid ${color === '#E5E5E5' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
                         >
-                          <img
-                            src={cornerImg}
-                            alt={lbl}
-                            loading="lazy"
-                            style={{ width: 46, height: 62, objectFit: 'cover', borderRadius: 4, margin: '0 auto 8px', display: 'block', border: '1px solid #e5e5ea', background: '#fff' }}
-                          />
+                          <div style={{ width: 38, height: 52, borderRadius: 0, border: `3px solid ${borderColor}`, margin: '0 auto 8px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 2 }}>
                             {lbl}
                             {lbl === 'أسود' && (
