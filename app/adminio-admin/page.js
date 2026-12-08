@@ -1763,7 +1763,7 @@ export default function Admin() {
                 Laisse vide pour que la couleur soit calculée depuis l'image du produit (homogène avec le visuel).
               </div>
             </div>
-            <div><label style={{ fontWeight: 700 }}>SKU (optionnel)</label><input value={form.sku} onChange={e => setForm(f => ({ ...f, sku: e.target.value }))} placeholder="ex: SAM-S24-256" /></div>
+            <div><label style={{ fontWeight: 700 }}>SKU (optionnel)</label><input value={form.sku} onChange={e => setForm(f => ({ ...f, sku: e.target.value }))} placeholder="ex: IBI-CAD-2020" /></div>
             <div><label style={{ fontWeight: 700 }}>Stock</label><input type="number" value={form.stock} onChange={e => setForm(f => ({ ...f, stock: e.target.value }))} /></div>
 
             <div style={{ borderTop: '2px dashed #e5e5ea', margin: '12px 0', paddingTop: 16 }}>

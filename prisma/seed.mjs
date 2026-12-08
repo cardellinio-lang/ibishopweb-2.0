@@ -612,55 +612,55 @@ const COMMUNES = [
 const PRODUCTS = [
   {
     name: 'Smartphone Galaxy S24', price: 249900, oldPrice: 289900,
-    color: "#000000", sku: 'SAM-S24-256',
+    color: "#000000", sku: 'IBI-TEL-S24',
     images: ['https://placehold.co/400x400/cb11ab/white?text=S24', 'https://placehold.co/400x400/481173/white?text=S24+2', 'https://placehold.co/400x400/222/white?text=S24+3', 'https://placehold.co/400x400/cb11ab/white?text=S24+4', 'https://placehold.co/400x400/333/white?text=S24+5'],
     description: 'Smartphone Samsung 256Go, écran 6.8", appareil 200MP - Livraison rapide'
   },
   {
     name: 'iPhone 16 Pro Max', price: 289900, oldPrice: 329900,
-    color: "#1a365d", sku: 'APP-IP16PM-256',
+    color: "#1a365d", sku: 'IBI-TEL-IP16',
     images: ['https://placehold.co/400x400/481173/white?text=iPhone16', 'https://placehold.co/400x400/cb11ab/white?text=iPhone+2', 'https://placehold.co/400x400/222/white?text=iPhone+3', 'https://placehold.co/400x400/481173/white?text=iPhone+4', 'https://placehold.co/400x400/333/white?text=iPhone+5'],
     description: 'Apple iPhone 16 Pro Max 256Go, titane, caméra 48MP'
   },
   {
     name: 'AirPods Pro 2', price: 49900, oldPrice: 59900,
-    color: "#7c3aed", sku: 'APP-AIRP2-USB',
+    color: "#7c3aed", sku: 'IBI-AUD-AIRP2',
     images: ['https://placehold.co/400x400/cb11ab/white?text=AirPods', 'https://placehold.co/400x400/481173/white?text=AirPods+2', 'https://placehold.co/400x400/222/white?text=AirPods+3', 'https://placehold.co/400x400/cb11ab/white?text=AirPods+4', 'https://placehold.co/400x400/333/white?text=AirPods+5'],
     description: 'AirPods Pro 2 USB-C, réduction de bruit active'
   },
   {
     name: 'Chaussures Nike Air Max', price: 49900, oldPrice: 59900,
-    color: "#dc2626", sku: 'NIK-AIRMX-270',
+    color: "#dc2626", sku: 'IBI-MOD-AMAX',
     images: ['https://placehold.co/400x400/481173/white?text=Nike', 'https://placehold.co/400x400/cb11ab/white?text=Nike+2', 'https://placehold.co/400x400/222/white?text=Nike+3', 'https://placehold.co/400x400/333/white?text=Nike+4', 'https://placehold.co/400x400/481173/white?text=Nike+5'],
     description: 'Nike Air Max 270, confort et style'
   },
   {
     name: 'Parfum Chanel N°5', price: 54900, oldPrice: 64900,
-    color: "#059669", sku: 'CHAN-N5-50ML',
+    color: "#059669", sku: 'IBI-BTY-CHN5',
     images: ['https://placehold.co/400x400/cb11ab/white?text=Chanel5', 'https://placehold.co/400x400/481173/white?text=Chanel+2', 'https://placehold.co/400x400/222/white?text=Chanel+3', 'https://placehold.co/400x400/333/white?text=Chanel+4', 'https://placehold.co/400x400/cb11ab/white?text=Chanel+5'],
     description: 'Parfum Chanel N°5, 50ml, élégance française'
   },
   {
     name: 'Casque Sony WH-1000XM5', price: 99900, oldPrice: 119900,
-    color: "#2563eb", sku: 'SON-WHXM5-BLK',
+    color: "#2563eb", sku: 'IBI-AUD-SONY',
     images: ['https://placehold.co/400x400/481173/white?text=SonyXM5', 'https://placehold.co/400x400/cb11ab/white?text=Sony+2', 'https://placehold.co/400x400/222/white?text=Sony+3', 'https://placehold.co/400x400/cb11ab/white?text=Sony+4', 'https://placehold.co/400x400/333/white?text=Sony+5'],
     description: 'Casque sans fil Sony, réduction de bruit adaptative'
   },
   {
     name: 'Sac à main Dior', price: 149900, oldPrice: null,
-    color: "#d97706", sku: 'DIOR-BAG-LTR',
+    color: "#d97706", sku: 'IBI-MOD-DIOR',
     images: ['https://placehold.co/400x400/cb11ab/white?text=Dior', 'https://placehold.co/400x400/481173/white?text=Dior+2', 'https://placehold.co/400x400/222/white?text=Dior+3', 'https://placehold.co/400x400/333/white?text=Dior+4', 'https://placehold.co/400x400/cb11ab/white?text=Dior+5'],
     description: 'Sac à main Dior femme, cuir de qualité'
   },
   {
     name: 'Montre connectée Galaxy Watch', price: 89900, oldPrice: 109900,
-    color: "#be185d", sku: 'SAM-GW6C-44',
+    color: "#be185d", sku: 'IBI-TEL-GW6',
     images: ['https://placehold.co/400x400/481173/white?text=Watch6', 'https://placehold.co/400x400/cb11ab/white?text=Watch+2', 'https://placehold.co/400x400/222/white?text=Watch+3', 'https://placehold.co/400x400/333/white?text=Watch+4', 'https://placehold.co/400x400/481173/white?text=Watch+5'],
     description: 'Samsung Galaxy Watch 6 Classic, santé et fitness'
   },
   {
     name: 'T-shirt Nike Sportswear', price: 5900, oldPrice: 7900,
-    color: "#000000", sku: 'NIK-TS-BLK',
+    color: "#000000", sku: 'IBI-MOD-TSNK',
     images: ['https://placehold.co/400x400/cb11ab/white?text=TSHIRT', 'https://placehold.co/400x400/481173/white?text=TSHIRT+2', 'https://placehold.co/400x400/222/white?text=TSHIRT+3', 'https://placehold.co/400x400/cb11ab/white?text=TSHIRT+4', 'https://placehold.co/400x400/333/white?text=TSHIRT+5'],
     description: 'T-shirt Nike Dri-FIT, confort et style sportif',
     tierEnabled: true, tierQty: 3, tierPrice: 4900,
@@ -669,7 +669,7 @@ const PRODUCTS = [
   },
   {
     name: 'Enceinte JBL Flip 6', price: 29900, oldPrice: null,
-    color: "#4f46e5", sku: 'JBL-FLP6-BLU',
+    color: "#4f46e5", sku: 'IBI-AUD-JBL6',
     images: ['https://placehold.co/400x400/481173/white?text=JBL', 'https://placehold.co/400x400/cb11ab/white?text=JBL+2', 'https://placehold.co/400x400/222/white?text=JBL+3', 'https://placehold.co/400x400/333/white?text=JBL+4', 'https://placehold.co/400x400/481173/white?text=JBL+5'],
     description: 'Enceinte Bluetooth portable JBL Flip 6, son puissant'
   },
@@ -721,6 +721,48 @@ const PRODUCTS = [
   ];
 
 async function main() {
+  // Migration SKU : convention IBI-<TYPE>-<CODE> (ex. cadre 20x20 => IBI-CAD-2020).
+  // Appliqué une seule fois pour ne pas écraser un SKU modifié manuellement dans l'admin.
+  try {
+    const skuFlag = 'seed.sku.ibi.v1';
+    const done = await prisma.setting.findUnique({ where: { key: skuFlag } });
+    if (!done) {
+      const SKU_BY_SLUG = {
+        'cadre-dessin-enfant-a4': 'IBI-CAD-A4',
+        'cadre-dessin-enfant-20x20': 'IBI-CAD-2020',
+        'cadre-20x20': 'IBI-CAD-2020',
+        'etar-sanaouati': 'IBI-CAD-A5',
+        'word-box': 'IBI-JEU-WBOX',
+        'wordrope': 'IBI-JEU-WROP',
+        'cahier-magique': 'IBI-EDU-CMAG',
+        'sijada-salat': 'IBI-EDU-SJDA',
+        'tbl-disjon': 'IBI-EDU-TBL',
+        'silsilat-hadaf': 'IBI-LIV-HADF',
+        'baqat-obaqera-badr': 'IBI-LIV-OBDR',
+        'chaussure-cuir-marron': 'IBI-MOD-CHSR',
+        'ghilaf-lagna-tathbeet': 'IBI-MSN-GLNA',
+        'scenarios-anglais': 'IBI-EDU-SCEN',
+        'sabourat-el-horouf': 'IBI-EDU-SABH',
+        'l3ba-taalom-loughat': 'IBI-JEU-LTLG',
+        'jeu-portable-400-jeux': 'IBI-JEU-G400',
+      };
+      for (const [slug, sku] of Object.entries(SKU_BY_SLUG)) {
+        await prisma.product.updateMany({ where: { slug }, data: { sku } });
+      }
+      // Filet : tout produit sans SKU au format IBI- reçoit un SKU IBI-PRD-<ID>.
+      const all = await prisma.product.findMany({ select: { id: true, sku: true } });
+      for (const p of all) {
+        const sku = String(p.sku || '').trim();
+        if (sku.startsWith('IBI-')) continue;
+        await prisma.product.update({ where: { id: p.id }, data: { sku: `IBI-PRD-${String(p.id).padStart(4, '0')}` } });
+      }
+      await prisma.setting.create({ data: { key: skuFlag, value: new Date().toISOString() } });
+      console.log('✅ SKUs IBI migrés');
+    }
+  } catch (e) {
+    console.log(`[sku] migration ignorée: ${String(e?.message || e).slice(0, 120)}`);
+  }
+
   // La fiche cadre est désormais vendue uniquement en plexi. Sa description
   // de repli vit dans lib/product-copy.js ; une description modifiée dans
   // l'admin est prioritaire et n'est jamais écrasée par ce seed.
