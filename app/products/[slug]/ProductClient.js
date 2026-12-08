@@ -798,10 +798,10 @@ export default function ProductClient({ product, wilayas, communes}) {
                       const color = v?.color || '#000';
                       const isSel = fq > 0;
                       const cornerImg = lbl === 'أسود'
-                        ? '/products/cadre-corner-noir.webp'
+                        ? '/products/cadre-corner-noir.webp?v=3'
                         : lbl === 'بني'
-                          ? '/products/cadre-corner-bois.webp'
-                          : '/products/cadre-corner-blanc.webp';
+                          ? '/products/cadre-corner-bois.webp?v=3'
+                          : '/products/cadre-corner-blanc.webp?v=3';
                       return (
                         <button
                           key={lbl}
