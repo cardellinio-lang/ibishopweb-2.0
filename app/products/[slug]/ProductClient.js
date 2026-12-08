@@ -89,7 +89,7 @@ export default function ProductClient({ product, wilayas, communes}) {
   const whatsAppLabel = '📱 واتساب = توصيل أسرع';
   const wordColors = ['أحمر', 'وردي'];
   const [colorQtys, setColorQtys] = useState({ 'أحمر': 1, 'وردي': 0 });
-  const [frameQtys, setFrameQtys] = useState({ 'أسود': 1, 'بني': 0 });
+  const [frameQtys, setFrameQtys] = useState({ 'أسود': 1, 'بني': 0, 'أبيض': 0 });
   const realQty = product.slug === 'wordrope' ? colorQtys['أحمر'] + colorQtys['وردي'] : product.slug === 'cadre-dessin-enfant-a4' ? Object.values(frameQtys).reduce((a,b) => a + (Number(b)||0), 0) : qty;
   const [customer, setCustomer] = useState('');
   const [phone, setPhone] = useState('');
@@ -211,6 +211,7 @@ export default function ProductClient({ product, wilayas, communes}) {
   ] : product.slug === 'cadre-dessin-enfant-a4' ? [
     { label: 'أسود', price: CADRE_BASE_PRICE, color: '#000000' },
     { label: 'بني', price: CADRE_BASE_PRICE, color: '#B9A07E' },
+    { label: 'أبيض', price: CADRE_BASE_PRICE, color: '#E5E5E5' },
   ] : null;
   const [variant, setVariant] = useState(variants ? variants[0].label : null);
 
@@ -407,7 +408,7 @@ export default function ProductClient({ product, wilayas, communes}) {
 
     try {
       const packLangLabel = wordBoxPacks ? (pack === 'باقة اكتشاف' ? ` - ${packLang}` : (pack === 'باقة ثنائية' ? ' - عربية + فرنسية' : ' - عربية + فرنسية + إنجليزية')) : '';
-      const variantLabel = wordBoxPacks ? ` (${pack}${packLangLabel})` : (product.slug === 'wordrope' ? ` (${colorQtys['أحمر']} أحمر + ${colorQtys['وردي']} وردي)` : isCadre ? ` (أسود: ${frameQtys['أسود']||0}, بني: ${frameQtys['بني']||0}) - ${plexiLabel}` : (variant && (alwaysRecordVariant || variant !== (variants?.[0]?.label || '')) ? ` (${variant})` : ''));
+      const variantLabel = wordBoxPacks ? ` (${pack}${packLangLabel})` : (product.slug === 'wordrope' ? ` (${colorQtys['أحمر']} أحمر + ${colorQtys['وردي']} وردي)` : isCadre ? ` (أسود: ${frameQtys['أسود']||0}, بني: ${frameQtys['بني']||0}, أبيض: ${frameQtys['أبيض']||0}) - ${plexiLabel}` : (variant && (alwaysRecordVariant || variant !== (variants?.[0]?.label || '')) ? ` (${variant})` : ''));
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -459,7 +460,7 @@ export default function ProductClient({ product, wilayas, communes}) {
     if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(10);
     setError('');
     const packLangLabel = wordBoxPacks ? (pack === 'باقة اكتشاف' ? ` - ${packLang}` : (pack === 'باقة ثنائية' ? ' - عربية + فرنسية' : ' - عربية + فرنسية + إنجليزية')) : '';
-    const variantLabel = wordBoxPacks ? ` (${pack}${packLangLabel})` : (isCadre ? ` (أسود: ${frameQtys['أسود']||0}, بني: ${frameQtys['بني']||0}) - ${plexiLabel}` : '');
+    const variantLabel = wordBoxPacks ? ` (${pack}${packLangLabel})` : (isCadre ? ` (أسود: ${frameQtys['أسود']||0}, بني: ${frameQtys['بني']||0}, أبيض: ${frameQtys['أبيض']||0}) - ${plexiLabel}` : '');
     const waPrice = isCadre ? cadreUnitPrice : (finalPrice - (isWordBox ? whatsAppDiscount : 0));
     const waDelivery = whatsAppFreeDelivery ? 0 : delivery;
     const waTotal = waPrice * realQty + waDelivery;
@@ -501,7 +502,7 @@ export default function ProductClient({ product, wilayas, communes}) {
     const packLabel = wordBoxPacks ? `${pack}${packLang ? ` (${packLang})` : ''}` : '';
     const deliveryTypeLabel = deliveryType === 'home' ? 'المنزل' : 'المكتب';
     const waColorLine = isCadreWhatsApp
-      ? `📦 الألوان: أسود ${frameQtys['أسود'] || 0} · بني ${frameQtys['بني'] || 0}`
+      ? `📦 الألوان: أسود ${frameQtys['أسود'] || 0} · بني ${frameQtys['بني'] || 0} · أبيض ${frameQtys['أبيض'] || 0}`
       : `📦 ${packLabel}`;
     const waPlexiLine = isCadreWhatsApp ? `\n🛡️ الواجهة: ${plexiLabel}` : '';
     const waMsgDiscountLine = isWordBox ? '\n🎉 خصم 200 د.ج!' : (isCadreWhatsApp ? '\n⚡ توصيل أسرع!' : '\n🎉 توصيل مجاني!');
@@ -790,20 +791,21 @@ export default function ProductClient({ product, wilayas, communes}) {
               {isCadre && (
                 <div style={{ marginBottom: 16 }}>
                   <label style={{ fontSize: 14, fontWeight: 800, display: 'block', marginBottom: 10, color: '#1d1d1f' }}>اختر كمية كل لون إطار</label>
-                  <div style={{ display: 'flex', gap: 12 }}>
-                    {['أسود', 'بني'].map(lbl => {
+                  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    {['أسود', 'بني', 'أبيض'].map(lbl => {
                       const fq = frameQtys[lbl] || 0;
                       const v = variants?.find(x => x.label === lbl);
                       const color = v?.color || '#000';
                       const isSel = fq > 0;
+                      const borderColor = lbl === 'أبيض' ? '#c7c7cc' : color;
                       return (
                         <button
                           key={lbl}
                           type="button"
                           onClick={() => setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 }))}
-                          style={{ flex: 1, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 8px', border: isSel ? `2px solid ${color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
+                          style={{ flex: 1, minWidth: 0, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 8px', border: isSel ? `2px solid ${color === '#E5E5E5' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
                         >
-                          <div style={{ width: 38, height: 52, borderRadius: 0, border: `3px solid ${color}`, margin: '0 auto 8px', background: 'transparent' }} />
+                          <div style={{ width: 38, height: 52, borderRadius: 0, border: `3px solid ${borderColor}`, margin: '0 auto 8px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 2 }}>
                             {lbl}
                             {lbl === 'أسود' && (
