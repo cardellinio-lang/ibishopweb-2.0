@@ -776,32 +776,32 @@ export default function ProductClient({ product, wilayas, communes}) {
                       <span style={{ background: '#EDF6EF', color: '#15803d', fontSize: 12, fontWeight: 900, padding: '4px 10px', borderRadius: 12, whiteSpace: 'nowrap' }}>آمنة للأطفال</span>
                     </div>
                     <div style={{ display: 'grid', gap: 8 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
                         <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>1 اطار</span>
                         <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج</span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
                         <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>2 اطارات</span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 11, fontWeight: 900, color: '#15803d', background: '#EDF6EF', padding: '2px 8px', borderRadius: 999 }}>وفّر 600 دج</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: '#15803d' }}>توفير 600 دج</span>
                           <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_PRICE_2.toLocaleString('fr-FR')} د.ج</span>
                         </span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
                         <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>3 اطارات</span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 11, fontWeight: 900, color: '#15803d', background: '#EDF6EF', padding: '2px 8px', borderRadius: 999 }}>وفّر 1500 دج</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: '#15803d' }}>توفير 1500 دج</span>
                           <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_PRICE_3.toLocaleString('fr-FR')} د.ج</span>
                         </span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#fff1f2', border: '1.5px solid #fecdd3', boxShadow: '0 2px 8px rgba(190,18,60,0.08)' }}>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#F7FAF8', border: '1px solid #CFE3D5' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <span style={{ fontSize: 14, fontWeight: 900, color: '#17131A' }}>4 اطارات</span>
-                          <span style={{ fontSize: 10, fontWeight: 900, color: '#fff', background: '#be123c', padding: '2px 8px', borderRadius: 999 }}>أفضل عرض 🔥</span>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: '#166534' }}>أفضل قيمة</span>
                         </span>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 11, fontWeight: 900, color: '#be123c', background: '#fff', padding: '2px 8px', borderRadius: 999, border: '1px solid #fecdd3' }}>وفّر 3000 دج</span>
-                          <span style={{ fontSize: 16, fontWeight: 900, color: '#be123c' }}>{CADRE_PRICE_4.toLocaleString('fr-FR')} د.ج</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: '#166534' }}>توفير 3000 دج</span>
+                          <span style={{ fontSize: 16, fontWeight: 900, color: '#17131A' }}>{CADRE_PRICE_4.toLocaleString('fr-FR')} د.ج</span>
                         </span>
                       </div>
                     </div>
