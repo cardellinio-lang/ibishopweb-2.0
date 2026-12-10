@@ -808,8 +808,11 @@ export default function ProductClient({ product, wilayas, communes}) {
                           <div style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 10px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>
                             {lbl}
-                            {lbl === 'أبيض' && (
+                            {lbl === 'أسود' && (
                               <span style={{ display: 'block', marginTop: 4, background: '#be123c', color: '#fff', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>الأكثر طلباً</span>
+                            )}
+                            {lbl === 'أبيض' && (
+                              <span style={{ display: 'block', marginTop: 4, background: '#55C6C0', color: '#17131A', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>جديد</span>
                             )}
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
