@@ -67,9 +67,9 @@ export default function ProductClient({ product, wilayas, communes}) {
   // Affichage seulement : le cadre est fabriqué à la commande. Le stock réel
   // en base reste intact (il sert à accepter les commandes), on ne fait que
   // montrer « 7 » au client.
-  const displayStock = product.slug === CADRE_SLUG ? 7 : product.slug === 'word-box' ? 5 : product.stock;
-  // Seuil du message « il ne reste que X » : 7 pour le cadre, 5 pour word-box.
-  const lowStockLimit = product.slug === 'word-box' ? 5 : 7;
+  const displayStock = product.slug === CADRE_SLUG ? 9 : product.slug === 'word-box' ? 5 : product.stock;
+  // Seuil du message « il ne reste que X » : 9 pour le cadre, 5 pour word-box.
+  const lowStockLimit = product.slug === CADRE_SLUG ? 9 : (product.slug === 'word-box' ? 5 : 7);
   const isFomoProduct = product.slug === CADRE_SLUG || product.slug === 'word-box';
   const lotSize = 50;
   const tk = themeTokens(normalizeHex(product.themeColor) || autoTheme || '#A0C4E8');
