@@ -791,7 +791,7 @@ export default function ProductClient({ product, wilayas, communes}) {
               {isCadre && (
                 <div style={{ marginBottom: 16 }}>
                   <label style={{ fontSize: 14, fontWeight: 800, display: 'block', marginBottom: 10, color: '#1d1d1f' }}>اختر كمية كل لون إطار</label>
-                  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {['أسود', 'بني', 'أبيض'].map(lbl => {
                       const fq = frameQtys[lbl] || 0;
                       const v = variants?.find(x => x.label === lbl);
@@ -803,21 +803,21 @@ export default function ProductClient({ product, wilayas, communes}) {
                           key={lbl}
                           type="button"
                           onClick={() => setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 }))}
-                          style={{ flex: 1, minWidth: 0, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 8px', border: isSel ? `2px solid ${lbl === 'أبيض' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
+                          style={{ flex: '1 1 0', minWidth: 96, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 4px', border: isSel ? `2px solid ${lbl === 'أبيض' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
                         >
                           <div style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 10px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
-                          <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 6 }}>
+                          <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>
                             {lbl}
                             {lbl === 'أبيض' && (
                               <span style={{ display: 'block', marginTop: 4, background: '#be123c', color: '#fff', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>الأكثر طلباً</span>
                             )}
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                             <span onClick={(e) => { e.stopPropagation(); setFrameQtys(prev => ({ ...prev, [lbl]: Math.max(0, (prev[lbl] || 0) - 1) })); }}
-                                  style={{ width: 28, height: 28, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>−</span>
-                            <div style={{ fontSize: 18, fontWeight: 900, minWidth: 20, textAlign: 'center', lineHeight: 1 }}>{fq}</div>
+                                  style={{ width: 26, height: 26, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>−</span>
+                            <div style={{ fontSize: 18, fontWeight: 900, minWidth: 18, textAlign: 'center', lineHeight: 1 }}>{fq}</div>
                             <span onClick={(e) => { e.stopPropagation(); setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 })); }}
-                                  style={{ width: 28, height: 28, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>+</span>
+                                  style={{ width: 26, height: 26, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>+</span>
                           </div>
                         </button>
                       );
