@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react';
-import { CADRE_SLUG, CADRE_BASE_PRICE, CADRE_OFFER_PRICE, CADRE_OFFER_QTY, CADRE_OFFER_TOTAL, CADRE_SAVE_TOTAL, CADRE_PLEXI_LABEL, cadrePriceForQty } from '@/lib/pricing';
+import { CADRE_SLUG, CADRE_BASE_PRICE, CADRE_OFFER_QTY, CADRE_OFFER_TOTAL, CADRE_SAVE_TOTAL, CADRE_PRICE_2, CADRE_PRICE_3, CADRE_PRICE_4, CADRE_PLEXI_LABEL, cadrePriceForQty, cadreTotalForQty } from '@/lib/pricing';
 import { themeTokens, normalizeHex, autoThemeFromImages } from '@/lib/theme';
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
@@ -286,9 +286,9 @@ export default function ProductClient({ product, wilayas, communes}) {
   }, []);
 
   const cadreQty = product.slug === 'cadre-dessin-enfant-a4' ? Object.values(frameQtys).reduce((a,b) => a + (Number(b)||0), 0) : 0;
-  // Offre cadre : dès 2 articles (toutes couleurs confondues) → 2250 DA/article en plexi.
+  // Offre cadre : tarifs dégressifs (2=4400, 3=6000, 4=7000).
   const cadreUnitPrice = cadrePriceForQty(cadreQty);
-  const cadreTotalPrice = product.slug === 'cadre-dessin-enfant-a4' ? cadreQty * cadreUnitPrice : 0;
+  const cadreTotalPrice = product.slug === 'cadre-dessin-enfant-a4' ? cadreTotalForQty(cadreQty) : 0;
   const cadreAvgPrice = product.slug === 'cadre-dessin-enfant-a4' ? cadreTotalPrice : 0;
   const tierActive = product.slug === 'cadre-dessin-enfant-a4' ? false : (product.tierEnabled && product.tierQty && product.tierPrice && realQty >= product.tierQty);
   const effectivePrice = tierActive ? product.tierPrice : basePrice;
@@ -638,7 +638,7 @@ export default function ProductClient({ product, wilayas, communes}) {
               )}
               {isCadre && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap', background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '8px 12px', marginTop: 10, fontSize: 13, fontWeight: 800, color: '#be123c', lineHeight: 1.5 }}>
-                  🎁 1 اطار بـ {CADRE_BASE_PRICE} / 2 اطارات بـ {CADRE_OFFER_TOTAL} — اشتري 2 و اربح {CADRE_SAVE_TOTAL} دج — ينتهي خلال
+                  🎁 1 بـ {CADRE_BASE_PRICE} / 2 بـ {CADRE_PRICE_2} / 3 بـ {CADRE_PRICE_3} / 4 بـ {CADRE_PRICE_4} دج — ينتهي خلال
                   <span dir="ltr" style={{ fontVariantNumeric: 'tabular-nums', fontFamily: 'monospace' }}>{offerCountdown(timeLeft)}</span>
                 </div>
               )}
@@ -764,7 +764,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                     واجهة {CADRE_PLEXI_LABEL}: الأكثر أماناً لرسومات الأطفال.
                   </div>
                   <div style={{ width: '100%', padding: '12px 14px', borderRadius: 14, textAlign: 'right', border: '2px solid #17131A', background: '#f8f9fa', boxShadow: '0 4px 18px rgba(23,19,26,0.08)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span style={{
                           width: 20, height: 20, borderRadius: '50%', flexShrink: 0,
@@ -773,17 +773,37 @@ export default function ProductClient({ product, wilayas, communes}) {
                         }}>✓</span>
                         <span style={{ fontSize: 16, fontWeight: 900, color: '#17131A' }}>واجهة {CADRE_PLEXI_LABEL}</span>
                       </span>
-                      <span style={{ background: '#EDF6EF', color: '#15803d', fontSize: 14, fontWeight: 900, padding: '5px 13px', borderRadius: 12, whiteSpace: 'nowrap' }}>الأكثر أماناً</span>
+                      <span style={{ background: '#EDF6EF', color: '#15803d', fontSize: 12, fontWeight: 900, padding: '4px 10px', borderRadius: 12, whiteSpace: 'nowrap' }}>آمنة للأطفال</span>
                     </div>
-                    <div style={{ fontSize: 12, color: '#6e6e73', lineHeight: 1.6, marginTop: 6 }}>الأكثر أماناً لرسومات الأطفال. مقاومة للصدمات وبدون شظايا حادة — مثالية إذا كان الطفل يفتح الإطار كثيراً.</div>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: '#17131A', marginTop: 6 }}>
-                      1 اطار بـ {CADRE_BASE_PRICE} د.ج
-                    </div>
-                    <div style={{ fontSize: 14, fontWeight: 900, color: '#17131A', marginTop: 4 }}>
-                      2 اطارات بـ {CADRE_OFFER_TOTAL} د.ج
-                    </div>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: '#15803d', marginTop: 4 }}>
-                      اشتري 2 و اربح {CADRE_SAVE_TOTAL} دج
+                    <div style={{ display: 'grid', gap: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>1 اطار</span>
+                        <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_BASE_PRICE.toLocaleString('fr-FR')} د.ج</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>2 اطارات</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: 11, fontWeight: 900, color: '#15803d', background: '#EDF6EF', padding: '2px 8px', borderRadius: 999 }}>وفّر 600 دج</span>
+                          <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_PRICE_2.toLocaleString('fr-FR')} د.ج</span>
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '9px 10px', borderRadius: 10, background: '#fff', border: '1px solid #e8e8ed' }}>
+                        <span style={{ fontSize: 14, fontWeight: 800, color: '#17131A' }}>3 اطارات</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: 11, fontWeight: 900, color: '#15803d', background: '#EDF6EF', padding: '2px 8px', borderRadius: 999 }}>وفّر 1500 دج</span>
+                          <span style={{ fontSize: 15, fontWeight: 900, color: '#17131A' }}>{CADRE_PRICE_3.toLocaleString('fr-FR')} د.ج</span>
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '10px 10px', borderRadius: 10, background: '#fff1f2', border: '1.5px solid #fecdd3', boxShadow: '0 2px 8px rgba(190,18,60,0.08)' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: 14, fontWeight: 900, color: '#17131A' }}>4 اطارات</span>
+                          <span style={{ fontSize: 10, fontWeight: 900, color: '#fff', background: '#be123c', padding: '2px 8px', borderRadius: 999 }}>أفضل عرض 🔥</span>
+                        </span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontSize: 11, fontWeight: 900, color: '#be123c', background: '#fff', padding: '2px 8px', borderRadius: 999, border: '1px solid #fecdd3' }}>وفّر 3000 دج</span>
+                          <span style={{ fontSize: 16, fontWeight: 900, color: '#be123c' }}>{CADRE_PRICE_4.toLocaleString('fr-FR')} د.ج</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1074,12 +1094,19 @@ export default function ProductClient({ product, wilayas, communes}) {
               )}
 
               {/* Tier message + Gift */}
-              {product.tierEnabled && product.tierQty && realQty < product.tierQty && (
+              {product.slug === 'cadre-dessin-enfant-a4' && realQty > 0 && realQty < 4 && (
                 <div style={{ background: '#fefce8', borderRadius: 12, padding: '12px 16px', marginBottom: 16, textAlign: 'center' }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: '#92400e' }}>
-                    {product.slug === 'cadre-dessin-enfant-a4'
-                      ? `➕ أضف ${product.tierQty - realQty} فقط وخُذ 2 اطارات بـ ${plexiOfferTotal} د.ج — و اربح ${plexiSaveTotal} دج!`
-                      : (product.tierMessage || `➕ أضف {remaining} فقط ووفر ${savings.toLocaleString('fr-FR')} د.ج لكل قطعة!`).replace(/\{remaining\}/g, product.tierQty - realQty)}
+                    {realQty === 1 && `➕ أضف 1 فقط وخُذ 2 اطارات بـ ${CADRE_PRICE_2.toLocaleString('fr-FR')} د.ج!`}
+                    {realQty === 2 && `➕ أضف 1 فقط وخُذ 3 اطارات بـ ${CADRE_PRICE_3.toLocaleString('fr-FR')} د.ج!`}
+                    {realQty === 3 && `➕ أضف 1 فقط وخُذ 4 اطارات بـ ${CADRE_PRICE_4.toLocaleString('fr-FR')} د.ج!`}
+                  </span>
+                </div>
+              )}
+              {product.slug !== 'cadre-dessin-enfant-a4' && product.tierEnabled && product.tierQty && realQty < product.tierQty && (
+                <div style={{ background: '#fefce8', borderRadius: 12, padding: '12px 16px', marginBottom: 16, textAlign: 'center' }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#92400e' }}>
+                    {(product.tierMessage || `➕ أضف {remaining} فقط ووفر ${savings.toLocaleString('fr-FR')} د.ج لكل قطعة!`).replace(/\{remaining\}/g, product.tierQty - realQty)}
                   </span>
                 </div>
               )}
