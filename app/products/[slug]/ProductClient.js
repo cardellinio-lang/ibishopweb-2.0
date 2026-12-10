@@ -808,7 +808,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                           <div style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 6px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 2 }}>
                             {lbl}
-                            {lbl === 'أسود' && (
+                            {lbl === 'أبيض' && (
                               <span style={{ display: 'block', marginTop: 3, background: '#be123c', color: '#fff', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>الأكثر طلباً</span>
                             )}
                           </div>
