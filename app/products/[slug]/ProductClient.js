@@ -828,7 +828,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                           <img
                             src={lbl === 'أسود' ? '/cadrea4/black.png' : lbl === 'أبيض' ? '/cadrea4/white.png' : '/cadrea4/wood.png'}
                             alt={lbl}
-                            style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 10px', display: 'block', objectFit: 'cover', background: '#f8f9fa' }}
+                            style={{ width: 56, height: 76, borderRadius: 4, margin: '0 auto 10px', display: 'block', objectFit: 'cover' }}
                           />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>
                             {lbl}
