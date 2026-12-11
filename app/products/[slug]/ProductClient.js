@@ -825,7 +825,11 @@ export default function ProductClient({ product, wilayas, communes}) {
                           onClick={() => setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 }))}
                           style={{ flex: '1 1 0', minWidth: 96, textAlign: 'center', background: '#f8f9fa', borderRadius: 14, padding: '12px 4px', border: isSel ? `2px solid ${lbl === 'أبيض' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
                         >
-                          <div style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 10px', background: lbl === 'أبيض' ? '#fff' : 'transparent' }} />
+                          <img
+                            src={lbl === 'أسود' ? '/cadrea4/black.png' : lbl === 'أبيض' ? '/cadrea4/white.png' : '/cadrea4/wood.png'}
+                            alt={lbl}
+                            style={{ width: 28, height: 38, borderRadius: 2, border: `2px solid ${borderColor}`, margin: '0 auto 10px', display: 'block', objectFit: 'cover', background: '#f8f9fa' }}
+                          />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>
                             {lbl}
                             {lbl === 'أسود' && (
