@@ -811,7 +811,7 @@ export default function ProductClient({ product, wilayas, communes}) {
               {isCadre && (
                 <div style={{ marginBottom: 16 }}>
                   <label style={{ fontSize: 14, fontWeight: 800, display: 'block', marginBottom: 10, color: '#1d1d1f' }}>اختر كمية كل لون إطار</label>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'nowrap', direction: 'ltr' }}>
+                  <div style={{ display: 'flex', gap: 4, flexWrap: 'nowrap', direction: 'ltr', margin: '0 -20px' }}>
                     {['أبيض', 'بني', 'أسود'].map(lbl => {
                       const fq = frameQtys[lbl] || 0;
                       const v = variants?.find(x => x.label === lbl);
@@ -823,18 +823,18 @@ export default function ProductClient({ product, wilayas, communes}) {
                           key={lbl}
                           type="button"
                           onClick={() => setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 }))}
-                          style={{ flex: '1 1 0', minWidth: 0, textAlign: 'center', background: '#f8f9fa', borderRadius: 10, padding: '10px 4px', border: isSel ? `2px solid ${lbl === 'أبيض' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
+                          style={{ flex: '1 1 0', minWidth: 0, textAlign: 'center', background: '#f8f9fa', borderRadius: 10, padding: '8px 2px', border: isSel ? `2px solid ${lbl === 'أبيض' ? '#17131A' : color}` : '1.5px solid #e8e8ed', cursor: 'pointer', boxShadow: isSel ? `0 0 0 2px ${color}20` : 'none' }}
                         >
                           <img
                             src={lbl === 'أسود' ? '/cadrea4/black.png' : lbl === 'أبيض' ? '/cadrea4/white.png' : '/cadrea4/wood.png'}
                             alt={lbl}
-                            style={{ width: 97, height: 131, borderRadius: 4, margin: '0 auto 8px', display: 'block', objectFit: 'cover', maxWidth: '100%' }}
+                            style={{ width: '100%', aspectRatio: '3 / 4', borderRadius: 4, margin: '0 auto 8px', display: 'block', objectFit: 'cover' }}
                           />
                           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 6 }}>{lbl}</div>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                             <span onClick={(e) => { e.stopPropagation(); setFrameQtys(prev => ({ ...prev, [lbl]: Math.max(0, (prev[lbl] || 0) - 1) })); }}
                                   style={{ width: 26, height: 26, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>−</span>
-                            <div style={{ fontSize: 17, fontWeight: 900, minWidth: 18, textAlign: 'center', lineHeight: 1 }}>{fq}</div>
+                            <div style={{ fontSize: 17, fontWeight: 900, minWidth: 16, textAlign: 'center', lineHeight: 1 }}>{fq}</div>
                             <span onClick={(e) => { e.stopPropagation(); setFrameQtys(prev => ({ ...prev, [lbl]: (prev[lbl] || 0) + 1 })); }}
                                   style={{ width: 26, height: 26, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>+</span>
                           </div>
