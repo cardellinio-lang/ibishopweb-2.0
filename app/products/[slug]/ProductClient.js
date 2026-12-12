@@ -89,7 +89,7 @@ export default function ProductClient({ product, wilayas, communes}) {
   const whatsAppLabel = '📱 واتساب = توصيل أسرع';
   const wordColors = ['أحمر', 'وردي'];
   const [colorQtys, setColorQtys] = useState({ 'أحمر': 1, 'وردي': 0 });
-  const [frameQtys, setFrameQtys] = useState({ 'أسود': 1, 'بني': 0, 'أبيض': 0 });
+  const [frameQtys, setFrameQtys] = useState({ 'أسود': 0, 'بني': 0, 'أبيض': 0 });
   const realQty = product.slug === 'wordrope' ? colorQtys['أحمر'] + colorQtys['وردي'] : product.slug === 'cadre-dessin-enfant-a4' ? Object.values(frameQtys).reduce((a,b) => a + (Number(b)||0), 0) : qty;
   const [customer, setCustomer] = useState('');
   const [phone, setPhone] = useState('');
