@@ -830,15 +830,7 @@ export default function ProductClient({ product, wilayas, communes}) {
                             alt={lbl}
                             style={{ width: 84, height: 114, borderRadius: 4, margin: '0 auto 10px', display: 'block', objectFit: 'cover' }}
                           />
-                          <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>
-                            {lbl}
-                            {lbl === 'أسود' && (
-                              <span style={{ display: 'block', marginTop: 4, background: '#be123c', color: '#fff', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>الأكثر طلباً</span>
-                            )}
-                            {lbl === 'أبيض' && (
-                              <span style={{ display: 'block', marginTop: 4, background: '#55C6C0', color: '#17131A', fontSize: 10, fontWeight: 900, padding: '2px 7px', borderRadius: 10 }}>جديد</span>
-                            )}
-                          </div>
+                          <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>{lbl}</div>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
                             <span onClick={(e) => { e.stopPropagation(); setFrameQtys(prev => ({ ...prev, [lbl]: Math.max(0, (prev[lbl] || 0) - 1) })); }}
                                   style={{ width: 26, height: 26, borderRadius: '50%', border: '1.5px solid #d2d2d7', background: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#1d1d1f', flexShrink: 0, lineHeight: 1, userSelect: 'none' }}>−</span>
